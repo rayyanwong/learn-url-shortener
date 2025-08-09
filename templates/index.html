@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Go URL Shortener</title>
+</head>
+<body>
+  <h1>URL Shortener</h1>
+
+<form action="/gen" method="POST">
+  <input type="url" name="url" placeholder="Enter URL to shorten" required style="width:300px"/>
+  <button type="submit">Shorten</button>
+        {{ .csrfField }}
+</form>
+
+
+  {{ if .ShortURL }}
+  <p>Your short URL: <a href="{{.ShortURL}}">{{.ShortURL}}</a></p>
+  {{ end }}
+
+</body>
+
+
